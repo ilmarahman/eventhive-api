@@ -4,9 +4,12 @@ EventHive is a RESTful event management API where users can register, authentica
 
 ## Live Deployment
 
-**Live API base URL:** `https://YOUR_DEPLOYMENT_URL` *(replace with the deployed URL)*
+**Live API base URL:** https://eventhive-api-rho.vercel.app/
 
-**Interview Video:** [Watch the interview video](https://YOUR_INTERVIEW_VIDEO_URL) *(replace with the recorded video link)*
+**Interview Video:**
+
+- JWT authentication flow: https://drive.google.com/file/d/1l6qPArPAnf9-_fCgrETs54fwYA5RsKSD/view?usp=sharing
+- Database Connection Pooling: https://drive.google.com/file/d/1R6m8wIqFXuVpOWvqPN1BfRpjKtruahlh/view?usp=sharing
 
 **Repository:** https://github.com/ilmarahman/eventhive-api
 
@@ -63,12 +66,12 @@ JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRES_IN=7d
 ```
 
-| Variable | Description |
-|---|---|
-| `PORT` | Port used by the HTTP server |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET` | Secret used to sign and verify JWT access tokens |
-| `JWT_EXPIRES_IN` | Access token lifetime, such as `7d` |
+| Variable         | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `PORT`           | Port used by the HTTP server                     |
+| `DATABASE_URL`   | PostgreSQL connection string                     |
+| `JWT_SECRET`     | Secret used to sign and verify JWT access tokens |
+| `JWT_EXPIRES_IN` | Access token lifetime, such as `7d`              |
 
 ### Database
 
@@ -126,9 +129,9 @@ All endpoints below are relative to `/api/v1`.
 
 ### Root
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| `GET` | `/` | Public | Health/root message |
+| Method | Endpoint | Access | Description         |
+| ------ | -------- | ------ | ------------------- |
+| `GET`  | `/`      | Public | Health/root message |
 
 #### Example Response
 
@@ -280,19 +283,19 @@ Only the booking owner can cancel it. Cancelled or past-event bookings cannot be
 
 ## Endpoint Summary
 
-| Method | Endpoint | Authentication | Authorization |
-|---|---|---|---|
-| `GET` | `/` | No | Public |
-| `POST` | `/api/v1/auth/signup` | No | Public |
-| `POST` | `/api/v1/auth/login` | No | Public |
-| `POST` | `/api/v1/events` | Bearer JWT | Organizer |
-| `GET` | `/api/v1/events` | No | Public |
-| `GET` | `/api/v1/events/:id` | No | Public |
-| `PATCH` | `/api/v1/events/:id` | Bearer JWT | Organizer and owner |
-| `DELETE` | `/api/v1/events/:id` | Bearer JWT | Organizer and owner |
-| `POST` | `/api/v1/bookings` | Bearer JWT | Attendee or organizer |
-| `GET` | `/api/v1/bookings` | Bearer JWT | Authenticated owner |
-| `PATCH` | `/api/v1/bookings/:id/cancel` | Bearer JWT | Booking owner |
+| Method   | Endpoint                      | Authentication | Authorization         |
+| -------- | ----------------------------- | -------------- | --------------------- |
+| `GET`    | `/`                           | No             | Public                |
+| `POST`   | `/api/v1/auth/signup`         | No             | Public                |
+| `POST`   | `/api/v1/auth/login`          | No             | Public                |
+| `POST`   | `/api/v1/events`              | Bearer JWT     | Organizer             |
+| `GET`    | `/api/v1/events`              | No             | Public                |
+| `GET`    | `/api/v1/events/:id`          | No             | Public                |
+| `PATCH`  | `/api/v1/events/:id`          | Bearer JWT     | Organizer and owner   |
+| `DELETE` | `/api/v1/events/:id`          | Bearer JWT     | Organizer and owner   |
+| `POST`   | `/api/v1/bookings`            | Bearer JWT     | Attendee or organizer |
+| `GET`    | `/api/v1/bookings`            | Bearer JWT     | Authenticated owner   |
+| `PATCH`  | `/api/v1/bookings/:id/cancel` | Bearer JWT     | Booking owner         |
 
 ## Standard Error Responses
 
@@ -305,21 +308,21 @@ Only the booking owner can cancel it. Cancelled or past-event bookings cannot be
 
 Common HTTP status codes:
 
-| Status | Meaning |
-|---|---|
-| `400` | Invalid request or business rule violation |
-| `401` | Missing or invalid authentication token |
-| `403` | User lacks permission or ownership |
-| `404` | Resource not found |
-| `409` | Resource conflict |
-| `500` | Internal server error |
+| Status | Meaning                                    |
+| ------ | ------------------------------------------ |
+| `400`  | Invalid request or business rule violation |
+| `401`  | Missing or invalid authentication token    |
+| `403`  | User lacks permission or ownership         |
+| `404`  | Resource not found                         |
+| `409`  | Resource conflict                          |
+| `500`  | Internal server error                      |
 
 ## Scripts
 
-| Command | Description |
-|---|---|
+| Command       | Description                                     |
+| ------------- | ----------------------------------------------- |
 | `npm run dev` | Start the development server with file watching |
-| `npm test` | Reserved for future test configuration |
+| `npm test`    | Reserved for future test configuration          |
 
 ## License
 
